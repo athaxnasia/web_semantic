@@ -5,10 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Perlengkapan Kos</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <noscript><style>#loader { display: none; }</style></noscript>
 </head>
-<body>
-  <div class="container">
-    <h1>Ontologi Perlengkapan Kos</h1>
+<body class="home">
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Menyiapkan perlengkapan kosmu...</p>
+  </div>
+  <script>
+    var loader = document.getElementById("loader");
+    if (location.hash) {
+      loader.remove();
+    } else {
+      window.addEventListener("load", function () {
+        setTimeout(function () { loader.classList.add("selesai"); }, 1500);
+      });
+    }
+  </script>
+
+  <header class="hero" style="background-image: linear-gradient(rgba(43,24,12,.55), rgba(43,24,12,.72)), url('{{ url_for('static', filename='cover.jpg') }}');">
+    <div class="hero-isi">
+      <p class="hero-label">Aplikasi Web Semantik</p>
+      <h1>Perlengkapan Kos</h1>
+      <p>Cari paket, barang, pemilik, dan kamar kos lewat ontologi dan reasoning.</p>
+      <a class="tombol-mulai" href="#perlengkapan">Mulai</a>
+    </div>
+    <a class="petunjuk-scroll" href="#perlengkapan">Scroll ke bawah &darr;</a>
+  </header>
+
+  <main id="perlengkapan" class="container">
+    <h2 class="judul-bagian">Jelajahi Perlengkapan Kos</h2>
     <div class="info-box"><strong>File ontologi:</strong> <code>{{ ontology_path }}</code></div>
 
     <div class="card-grid">
@@ -17,7 +43,7 @@
         <h2>{{ judul }}</h2>
         <form action="/{{ key }}" method="get">
           {% if opsi %}
-          <select name="name">
+          <select name="name" aria-label="{{ judul }}">
             {% for item in opsi %}<option value="{{ item }}">{{ item }}</option>{% endfor %}
           </select>
           {% endif %}
@@ -27,7 +53,7 @@
       {% endfor %}
     </div>
 
-    <a class="back-link" href="/kualitas">Pemeriksaan kualitas data →</a>
-  </div>
+    <a class="back-link" href="/kualitas">Pemeriksaan kualitas data &rarr;</a>
+  </main>
 </body>
 </html>

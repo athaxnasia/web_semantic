@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hasil Query</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% if jsonld %}<script type="application/ld+json">{{ jsonld|tojson }}</script>{% endif %}
 </head>
 <body>
   <div class="container">
@@ -33,7 +34,14 @@
       <pre>{{ query }}</pre>
     </div>
 
-    <a class="back-link" href="/">← Kembali ke halaman utama</a>
+    {% if jsonld %}
+    <details class="query-box">
+      <summary>JSON-LD schema.org di halaman ini (klik untuk melihat)</summary>
+      <pre>{{ jsonld|tojson(indent=2) }}</pre>
+    </details>
+    {% endif %}
+
+    <a class="back-link" href="/#perlengkapan">← Kembali ke daftar fitur</a>
   </div>
 </body>
 </html>

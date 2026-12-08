@@ -120,6 +120,29 @@ def jalankan(fitur, name, graph):
     return kolom, baris
 
 
+def buat_jsonld(judul, kolom, baris):
+    """Ubah hasil kueri menjadi data terstruktur schema.org (ItemList)."""
+    elemen = []
+    for posisi, b in enumerate(baris, 1):
+        d = dict(zip(kolom, b))
+        if "pemilik" in d or "penghuni" in d:
+            item = {"@type": "Person", "name": d.get("pemilik") or d.get("penghuni")}
+        elif "lokasi" in d:
+            item = {"@type": "Place", "name": d["lokasi"]}
+        else:
+            item = {"@type": "Product", "name": d.get("nama") or d.get("namaPaket")}
+            harga = d.get("harga") or d.get("totalHarga")
+            if harga:
+                item["offers"] = {"@type": "Offer", "price": harga, "priceCurrency": "IDR"}
+            daya = d.get("daya") or d.get("totalDaya")
+            if daya:
+                item["additionalProperty"] = {"@type": "PropertyValue", "name": "daya",
+                                              "value": daya, "unitText": "watt"}
+        elemen.append({"@type": "ListItem", "position": posisi, "item": item})
+    return {"@context": "https://schema.org", "@type": "ItemList",
+            "name": judul, "itemListElement": elemen}
+
+
 @app.route("/")
 def index():
     menu = [(key, f["judul"], pilihan(key)) for key, f in FITUR.items()]
@@ -137,7 +160,8 @@ def hasil(fitur):
     name = request.args.get("name", "")
     kolom, baris = jalankan(fitur, name, G_INFER)
     return render_template("result.html", title=FITUR[fitur]["judul"], fitur=fitur,
-                           name=name, kolom=kolom, baris=baris, query=FITUR[fitur]["query"])
+                           name=name, kolom=kolom, baris=baris, query=FITUR[fitur]["query"],
+                           jsonld=buat_jsonld(FITUR[fitur]["judul"], kolom, baris))
 
 
 @app.route("/banding")
