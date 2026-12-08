@@ -1,0 +1,598 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/PerlengkapanKos"
+     xml:base="http://www.semanticweb.org/PerlengkapanKos"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:PerlengkapanKos="http://www.semanticweb.org/PerlengkapanKos#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/PerlengkapanKos"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#beradaDi -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#beradaDi">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/PerlengkapanKos#LokasiKos"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#dimilikiOleh -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#dimilikiOleh">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#hasPaketKos"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#hasPaketKos -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#hasPaketKos">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#hasPerlengkapan -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#hasPerlengkapan">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#termasukDalamPaket"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#menempatiKamar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#menempatiKamar">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/PerlengkapanKos#KamarKos"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#termasukDalamPaket -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#termasukDalamPaket">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#berat_kg -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#berat_kg">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#daya_watt -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#daya_watt">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#harga -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#harga">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#nama -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/PerlengkapanKos#nama">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#AlatKebersihan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#AlatKebersihan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#NonElektronikKos"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#AlatMasak -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#AlatMasak">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#ElektronikKos"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#AnakKos -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#ElektronikKecil -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#ElektronikKecil">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#ElektronikKos"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#ElektronikKos -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#ElektronikKos">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#GedungKos -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#GedungKos">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#LokasiKos"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan"/>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#KamarKos -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#KamarKos">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#LokasiKos"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#LokasiKos -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#LokasiKos"/>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#NonElektronikKos -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#NonElektronikKos">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#JenisPerlengkapan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#PaketKos -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#PerlengkapanTidur -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/PerlengkapanKos#PerlengkapanTidur">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/PerlengkapanKos#NonElektronikKos"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#Gedung_Kos_Melati -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#Gedung_Kos_Melati"/>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#anak_kos_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#anak_kos_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+        <PerlengkapanKos:hasPaketKos rdf:resource="http://www.semanticweb.org/PerlengkapanKos#paket_kos_1"/>
+        <PerlengkapanKos:menempatiKamar rdf:resource="http://www.semanticweb.org/PerlengkapanKos#kamar_a1"/>
+        <PerlengkapanKos:nama>Nove</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#anak_kos_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#anak_kos_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+        <PerlengkapanKos:hasPaketKos rdf:resource="http://www.semanticweb.org/PerlengkapanKos#paket_kos_2"/>
+        <PerlengkapanKos:menempatiKamar rdf:resource="http://www.semanticweb.org/PerlengkapanKos#kamar_a1"/>
+        <PerlengkapanKos:nama>Cristal</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#anak_kos_3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#anak_kos_3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+        <PerlengkapanKos:hasPaketKos rdf:resource="http://www.semanticweb.org/PerlengkapanKos#paket_kos_3"/>
+        <PerlengkapanKos:menempatiKamar rdf:resource="http://www.semanticweb.org/PerlengkapanKos#kamar_a2"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Delon</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#anak_kos_4 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#anak_kos_4">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+        <PerlengkapanKos:hasPaketKos rdf:resource="http://www.semanticweb.org/PerlengkapanKos#paket_kos_4"/>
+        <PerlengkapanKos:menempatiKamar rdf:resource="http://www.semanticweb.org/PerlengkapanKos#kamar_b1"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rina</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#anak_kos_5 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#anak_kos_5">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AnakKos"/>
+        <PerlengkapanKos:hasPaketKos rdf:resource="http://www.semanticweb.org/PerlengkapanKos#paket_kos_5"/>
+        <PerlengkapanKos:menempatiKamar rdf:resource="http://www.semanticweb.org/PerlengkapanKos#kamar_a2"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Budi</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#bantal_guling -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#bantal_guling">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PerlengkapanTidur"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.5</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama>Set Bantal Guling</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#gedung_melati -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#gedung_melati">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#GedungKos"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gedung Kos Melati</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#kain_pel -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#kain_pel">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AlatKebersihan"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.9</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama>Kain Pel Praktis</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#kamar_a1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#kamar_a1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#KamarKos"/>
+        <PerlengkapanKos:beradaDi rdf:resource="http://www.semanticweb.org/PerlengkapanKos#gedung_melati"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kamar A1</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#kamar_a2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#kamar_a2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#KamarKos"/>
+        <PerlengkapanKos:beradaDi rdf:resource="http://www.semanticweb.org/PerlengkapanKos#gedung_melati"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kamar A2</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#kamar_b1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#kamar_b1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#KamarKos"/>
+        <PerlengkapanKos:beradaDi rdf:resource="http://www.semanticweb.org/PerlengkapanKos#gedung_melati"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kamar B1</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#kemoceng -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#kemoceng">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AlatKebersihan"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.2</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kemoceng Microfiber</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#kipas_angin -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#kipas_angin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#ElektronikKecil"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.8</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">110000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama>Kipas Angin Meja</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#lampu_belajar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#lampu_belajar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#ElektronikKecil"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lampu Belajar LED</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#paket_kos_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#paket_kos_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#kipas_angin"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#panci_listrik"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#sapu_pengki"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#sprei_kasur"/>
+        <PerlengkapanKos:nama>Paket Kos Hemat</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#paket_kos_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#paket_kos_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#bantal_guling"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#kain_pel"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#setrika_listrik"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#teko_pemanas"/>
+        <PerlengkapanKos:nama>Paket Kos Lengkap</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#paket_kos_3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#paket_kos_3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#rice_cooker"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#stop_kontak"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#tempat_sampah"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#wajan_elektrik"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paket Kos Masak</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#paket_kos_4 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#paket_kos_4">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#kemoceng"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#lampu_belajar"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#sarung_bantal"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#selimut_tebal"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paket Kos Nyaman</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#paket_kos_5 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#paket_kos_5">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PaketKos"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#lampu_belajar"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#rice_cooker"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#selimut_tebal"/>
+        <PerlengkapanKos:hasPerlengkapan rdf:resource="http://www.semanticweb.org/PerlengkapanKos#tempat_sampah"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paket Kos Mahasiswa Baru</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#panci_listrik -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#panci_listrik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AlatMasak"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.2</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">450</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">85000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama>Panci Listrik</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#rice_cooker -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#rice_cooker">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AlatMasak"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.5</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rice Cooker Mini</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#sapu_pengki -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#sapu_pengki">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AlatKebersihan"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.7</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama>Sapu dan Pengki</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#sarung_bantal -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#sarung_bantal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PerlengkapanTidur"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.3</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Set Sarung Bantal Guling</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#selimut_tebal -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#selimut_tebal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PerlengkapanTidur"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.0</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Selimut Bulu Lembut</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#setrika_listrik -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#setrika_listrik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#ElektronikKecil"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.1</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama>Setrika Listrik</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#sprei_kasur -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#sprei_kasur">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#PerlengkapanTidur"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.6</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama>Sprei Single</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#stop_kontak -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#stop_kontak">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#ElektronikKecil"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.2</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stop Kontak 4 Lubang</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#teko_pemanas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#teko_pemanas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AlatMasak"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.8</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama>Teko Pemanas Air</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#tempat_sampah -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#tempat_sampah">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AlatKebersihan"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.5</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tempat Sampah Tertutup</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/PerlengkapanKos#wajan_elektrik -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#wajan_elektrik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#AlatMasak"/>
+        <PerlengkapanKos:berat_kg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.3</PerlengkapanKos:berat_kg>
+        <PerlengkapanKos:daya_watt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</PerlengkapanKos:daya_watt>
+        <PerlengkapanKos:harga rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">115000</PerlengkapanKos:harga>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wajan Elektrik</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi -->
+
