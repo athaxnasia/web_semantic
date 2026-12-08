@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perbandingan Reasoning</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>{{ title }}</h1>
+    {% if name %}<p class="subtitle">Parameter: <code>{{ name }}</code></p>{% endif %}
+
+    <div class="card-grid">
+      {% for label, data in [("Tanpa reasoning", sebelum), ("Dengan reasoning", sesudah)] %}
+      <div class="card">
+        <h2>{{ label }} ({{ data|length }} baris)</h2>
+        <p><small>{{ kolom|join(" | ") }}</small></p>
+        <ul>
+          {% for b in data %}<li>{{ b|join(" | ") }}</li>{% else %}<li>Tidak ada hasil.</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="query-box">
+      <h3>SPARQL (sama untuk keduanya)</h3>
+      <pre>{{ query }}</pre>
+    </div>
+
+    <a class="back-link" href="/">← Kembali ke halaman utama</a>
+  </div>
+</body>
+</html>

@@ -1,3 +1,3 @@
 Flask==3.1.0
-rdflib==7.1.3
-owlrl
+rdflib==7.6.0
+owlrl==7.6.2

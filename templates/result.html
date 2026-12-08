@@ -9,15 +9,23 @@
 <body>
   <div class="container">
     <h1>{{ title }}</h1>
+    {% if name %}<p class="subtitle">Parameter: <code>{{ name }}</code></p>{% endif %}
 
-    {% if items %}
-      <ul class="result-list">
-        {% for item in items %}
-          <li>{{ item }}</li>
-        {% endfor %}
-      </ul>
+    {% if baris %}
+    <table border="1" cellpadding="8" style="border-collapse: collapse; background: white; width: 100%;">
+      <tr>{% for k in kolom %}<th>{{ k }}</th>{% endfor %}</tr>
+      {% for b in baris %}<tr>{% for v in b %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+    </table>
     {% else %}
-      <p class="empty">Tidak ada hasil.</p>
+    <p class="empty">Tidak ada hasil.</p>
+    {% endif %}
+
+    {% if fitur %}
+    <p>
+      <a class="back-link" href="{{ url_for('banding', fitur=fitur, name=name) }}">Bandingkan tanpa vs dengan reasoning</a>
+      |
+      <a class="back-link" href="{{ url_for('api', fitur=fitur, name=name) }}">Lihat JSON</a>
+    </p>
     {% endif %}
 
     <div class="query-box">
