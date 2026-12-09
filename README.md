@@ -6,6 +6,13 @@ Aplikasi ini mengimplementasikan ontologi **`PerlengkapanKos.owl`** dengan penal
 
 ---
 
+## Video Demo
+[![Video Demo Perlengkapan Kos](https://img.youtube.com/vi/XGFY_oabE_U/hqdefault.jpg)](https://youtu.be/XGFY_oabE_U)
+
+Tautan: https://youtu.be/XGFY_oabE_U
+
+---
+
 ## Anggota Kelompok 4
 * **Delon Poluakan** (240211060020)
 * **Noveria Mumek** (240211060024)
