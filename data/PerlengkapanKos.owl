@@ -236,12 +236,6 @@
     
 
 
-    <!-- http://www.semanticweb.org/PerlengkapanKos#Gedung_Kos_Melati -->
-
-    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#Gedung_Kos_Melati"/>
-    
-
-
     <!-- http://www.semanticweb.org/PerlengkapanKos#anak_kos_1 -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#anak_kos_1">
@@ -297,6 +291,15 @@
     
 
 
+    <!-- http://www.semanticweb.org/PerlengkapanKos#area_kampus -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#area_kampus">
+        <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#LokasiKos"/>
+        <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Area Kampus</PerlengkapanKos:nama>
+    </owl:NamedIndividual>
+    
+
+
     <!-- http://www.semanticweb.org/PerlengkapanKos#bantal_guling -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#bantal_guling">
@@ -313,6 +316,7 @@
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/PerlengkapanKos#gedung_melati">
         <rdf:type rdf:resource="http://www.semanticweb.org/PerlengkapanKos#GedungKos"/>
+        <PerlengkapanKos:beradaDi rdf:resource="http://www.semanticweb.org/PerlengkapanKos#area_kampus"/>
         <PerlengkapanKos:nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gedung Kos Melati</PerlengkapanKos:nama>
     </owl:NamedIndividual>
     
