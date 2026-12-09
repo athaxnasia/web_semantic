@@ -42,11 +42,22 @@ Ontologi `data/PerlengkapanKos.owl` memodelkan ekosistem inventaris dan hunian r
 ```text
 web_semantic/
 ├── data/
-│   └── PerlengkapanKos.owl      # Berkas ontologi utama (OWL/XML)
+│   └── PerlengkapanKos.owl     
 ├── docs/
-│   ├── PerlengkapanKos.xlsx     # Log pengujian pertanyaan kompetensi & SPARQL
-│   └── Laporan_Kelompok4.pdf    # Laporan akhir proyek (sesuaikan nama file PDF)
-├── static/                      # Aset tampilan antarmuka web
-├── templates/                   # Template HTML (Jinja2)
-├── app.py                       # Aplikasi utama Flask + rdflib + owlrl
-└── requirements.txt             # Daftar pustaka Python
+│   ├── PerlengkapanKos.xlsx    
+│   └── Tugas_Kelompok_Semantic Web.pdf    
+├── static/                      
+├── templates/                   
+├── app.py                      
+└── requirements.txt           
+```
+
+---
+
+## Cara Menjalankan Aplikasi Secara Lokal
+1. **Clone repositori:**
+   git clone https://github.com/athaxnasia/web_semantic.git
+   cd web_semantic
+2. **Instal dependensi Python:** `pip install -r requirements.txt`
+3. **Jalankan server Flask:** `python app.py`
+4. Buka browser dan akses `http://127.0.0.1:5000`
